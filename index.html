@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ravi Tours & Travels | Bengaluru's Trusted Travel Partner</title>
+<meta name="description" content="Ravi Tours and Travels - Your trusted travel agency in Bengaluru. Tour packages across Karnataka, Andhra Pradesh, Kerala, Tamil Nadu, Telangana. Cab rentals, airport transfers, customized trips.">
+<meta name="keywords" content="Ravi Tours Travels Bengaluru, Karnataka tour packages, Andhra Pradesh tours, Kerala tours, Tamil Nadu tours, Telangana tours, cab rental Bangalore, airport transfer Bengaluru">
+<meta name="geo.region" content="IN-KA">
+<meta name="geo.placename" content="Bengaluru">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9933A;
+  --gold-light: #E8B86D;
+  --dark: #0D1117;
+  --dark2: #161B22;
+  --dark3: #1F2937;
+  --white: #F5F0E8;
+  --muted: #9CA3AF;
+  --green: #22C55E;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Raleway', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  padding: 18px 5%; display: flex; align-items: center; justify-content: space-between;
+  background: rgba(13,17,23,0.95); backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,147,58,0.2); transition: box-shadow 0.3s;
+}
+.logo { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 900; color: var(--gold); letter-spacing: 1px; cursor: pointer; }
+.logo span { color: var(--white); font-weight: 400; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.82rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.3s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-right { display: flex; gap: 12px; align-items: center; }
+.nav-cta { background: var(--gold); color: var(--dark); padding: 10px 22px; border-radius: 2px; font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; transition: all 0.3s; }
+.nav-cta:hover { background: var(--gold-light); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 120px 5% 80px; }
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 65% 40%, rgba(201,147,58,0.09) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 40% at 20% 70%, rgba(37,99,235,0.05) 0%, transparent 60%),
+              linear-gradient(135deg, #0D1117 0%, #161B22 60%, #0D1117 100%);
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.035;
+  background-image: linear-gradient(rgba(201,147,58,1) 1px, transparent 1px), linear-gradient(90deg, rgba(201,147,58,1) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-content { position: relative; z-index: 2; max-width: 680px; }
+.hero-badge { display: inline-block; border: 1px solid var(--gold); color: var(--gold); padding: 6px 16px; font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 28px; animation: fadeUp 0.8s ease both; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6.5vw, 5rem); font-weight: 900; line-height: 1.06; margin-bottom: 24px; animation: fadeUp 0.8s ease 0.15s both; }
+.hero h1 em { color: var(--gold); font-style: italic; }
+.hero > .hero-content > p { font-size: 1.05rem; color: var(--muted); line-height: 1.85; max-width: 500px; margin-bottom: 16px; animation: fadeUp 0.8s ease 0.3s both; }
+.driver-note { background: rgba(201,147,58,0.08); border-left: 3px solid var(--gold); padding: 12px 18px; margin-bottom: 36px; border-radius: 0 4px 4px 0; font-size: 0.88rem; color: var(--gold-light); line-height: 1.7; animation: fadeUp 0.8s ease 0.38s both; }
+.driver-note strong { color: var(--gold); }
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.8s ease 0.45s both; }
+.btn-primary { background: var(--gold); color: var(--dark); padding: 15px 34px; font-size: 0.82rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.3s; }
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-outline { border: 1px solid rgba(201,147,58,0.5); color: var(--gold); padding: 15px 34px; font-size: 0.82rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.3s; }
+.btn-outline:hover { border-color: var(--gold); background: rgba(201,147,58,0.08); }
+.hero-stats { position: absolute; right: 5%; bottom: 80px; display: flex; gap: 40px; animation: fadeUp 0.8s ease 0.6s both; z-index: 2; }
+.stat { text-align: center; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; color: var(--gold); display: block; }
+.stat-label { font-size: 0.68rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+
+/* SECTION COMMONS */
+section { padding: 90px 5%; }
+.section-label { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; display: block; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; margin-bottom: 16px; }
+.section-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.85; max-width: 560px; }
+.section-head { margin-bottom: 56px; }
+.divider { width: 60px; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); margin: 16px 0 20px; }
+
+/* SERVICES */
+.services { background: var(--dark2); }
+.service-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+.stab { background: transparent; border: 1px solid rgba(201,147,58,0.25); color: var(--muted); padding: 10px 20px; border-radius: 2px; font-family: 'Raleway', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+.stab:hover, .stab.active { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+.service-panel { display: none; animation: fadeIn 0.4s ease; }
+.service-panel.active { display: block; }
+.state-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+.state-pill { background: var(--dark); border: 1px solid rgba(201,147,58,0.2); color: var(--muted); padding: 8px 20px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+.state-pill:hover, .state-pill.active { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+.places-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.tour-state { display: none; }
+.tour-state.active { display: grid; animation: fadeIn 0.35s ease; }
+.place-card { background: var(--dark); border: 1px solid rgba(201,147,58,0.1); border-radius: 4px; padding: 26px 20px; transition: all 0.35s; cursor: pointer; }
+.place-card:hover { border-color: var(--gold); transform: translateY(-4px); background: rgba(201,147,58,0.04); }
+.place-emoji { font-size: 1.9rem; margin-bottom: 10px; display: block; }
+.place-card h4 { font-size: 0.98rem; margin-bottom: 6px; color: var(--white); }
+.place-card p { color: var(--muted); font-size: 0.82rem; line-height: 1.65; }
+.place-tag { display: inline-block; margin-top: 10px; background: rgba(201,147,58,0.12); color: var(--gold); padding: 3px 10px; border-radius: 10px; font-size: 0.68rem; letter-spacing: 1px; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.service-card { background: var(--dark); border: 1px solid rgba(201,147,58,0.1); padding: 34px 26px; border-radius: 4px; transition: all 0.4s; position: relative; overflow: hidden; }
+.service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--gold); transition: height 0.4s; }
+.service-card:hover::before { height: 100%; }
+.service-card:hover { border-color: rgba(201,147,58,0.3); transform: translateY(-4px); }
+.service-icon { font-size: 2.1rem; margin-bottom: 18px; display: block; }
+.service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 10px; }
+.service-card p { color: var(--muted); font-size: 0.87rem; line-height: 1.8; }
+.service-card .price-note { margin-top: 12px; font-size: 0.78rem; color: var(--gold); font-weight: 600; }
+
+/* WHY US */
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.why-features { display: flex; flex-direction: column; gap: 26px; }
+.why-feature { display: flex; gap: 16px; align-items: flex-start; }
+.why-icon { width: 46px; height: 46px; flex-shrink: 0; background: rgba(201,147,58,0.1); border: 1px solid rgba(201,147,58,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.why-feature h4 { font-size: 0.97rem; font-weight: 600; margin-bottom: 5px; }
+.why-feature p { color: var(--muted); font-size: 0.87rem; line-height: 1.75; }
+.why-visual { background: var(--dark2); border: 1px solid rgba(201,147,58,0.15); border-radius: 8px; padding: 40px; }
+.cert-badge { background: linear-gradient(135deg, rgba(201,147,58,0.15), rgba(201,147,58,0.04)); border: 2px solid var(--gold); border-radius: 6px; padding: 32px; margin-bottom: 18px; text-align: center; }
+.cert-badge h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--gold); margin-bottom: 6px; }
+.cert-detail { font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; margin-top: 4px; }
+.driver-highlight { background: linear-gradient(135deg, rgba(201,147,58,0.12), rgba(201,147,58,0.04)); border: 1px solid rgba(201,147,58,0.3); border-radius: 6px; padding: 22px; margin-top: 18px; text-align: center; }
+.driver-highlight .big-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: var(--gold); font-weight: 900; }
+.driver-highlight p { color: var(--muted); font-size: 0.82rem; margin-top: 4px; line-height: 1.6; }
+
+/* DESTINATIONS */
+.destinations { background: var(--dark2); }
+.state-cards-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.state-card { border: 2px solid rgba(201,147,58,0.15); border-radius: 6px; padding: 32px 16px; text-align: center; background: var(--dark); cursor: pointer; transition: all 0.35s; }
+.state-card:hover, .state-card.active { border-color: var(--gold); background: rgba(201,147,58,0.06); }
+.state-flag { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+.state-card h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 4px; }
+.state-card p { color: var(--muted); font-size: 0.75rem; }
+.dest-panel { display: none; margin-top: 44px; animation: fadeIn 0.5s ease; }
+.dest-panel.active { display: block; }
+.dest-panel-header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid rgba(201,147,58,0.15); }
+.dest-panel-header h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+.dest-panel-header span { font-size: 0.78rem; color: var(--muted); }
+.dest-places-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.dest-place { background: var(--dark); border: 1px solid rgba(201,147,58,0.1); border-radius: 4px; padding: 22px 18px; transition: all 0.3s; }
+.dest-place:hover { border-color: rgba(201,147,58,0.4); transform: translateY(-3px); }
+.dest-place .d-emoji { font-size: 1.7rem; margin-bottom: 9px; display: block; }
+.dest-place h4 { font-size: 0.92rem; margin-bottom: 4px; }
+.dest-place p { font-size: 0.77rem; color: var(--muted); line-height: 1.6; }
+.book-dest-btn { display: inline-block; margin-top: 10px; background: rgba(201,147,58,0.15); color: var(--gold); border: 1px solid rgba(201,147,58,0.3); padding: 4px 12px; border-radius: 2px; font-size: 0.68rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+.book-dest-btn:hover { background: var(--gold); color: var(--dark); }
+
+/* CONTACT */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+.contact-info { display: flex; flex-direction: column; gap: 22px; }
+.contact-item { display: flex; gap: 15px; align-items: flex-start; }
+.contact-ico { width: 44px; height: 44px; flex-shrink: 0; background: rgba(201,147,58,0.1); border: 1px solid rgba(201,147,58,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+.contact-item h4 { font-size: 0.72rem; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+.contact-item p, .contact-item a { color: var(--white); font-size: 0.95rem; text-decoration: none; }
+.contact-item a:hover { color: var(--gold); }
+.contact-cta-box { background: linear-gradient(135deg, rgba(201,147,58,0.12), rgba(201,147,58,0.04)); border: 1px solid rgba(201,147,58,0.25); border-radius: 6px; padding: 26px; margin-top: 16px; text-align: center; }
+.contact-cta-box p { color: var(--muted); font-size: 0.84rem; margin-bottom: 14px; line-height: 1.7; }
+.contact-cta-box a.wa-btn { display: inline-block; background: #25D366; color: white; text-decoration: none; padding: 12px 28px; border-radius: 2px; font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; }
+.contact-cta-box a.wa-btn:hover { background: #1db954; transform: translateY(-2px); }
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 7px; }
+.form-group label { font-size: 0.72rem; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; }
+.form-group input, .form-group select, .form-group textarea { background: var(--dark2); border: 1px solid rgba(201,147,58,0.2); color: var(--white); padding: 13px 15px; font-family: 'Raleway', sans-serif; font-size: 0.9rem; border-radius: 2px; outline: none; transition: border-color 0.3s; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+.form-group select option { background: var(--dark2); }
+.form-group textarea { resize: vertical; min-height: 90px; }
+.form-submit { background: var(--gold); color: var(--dark); border: none; padding: 15px 34px; font-family: 'Raleway', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: all 0.3s; align-self: flex-start; }
+.form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+.form-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+.form-note { font-size: 0.74rem; color: var(--muted); }
+
+/* FOOTER */
+footer { background: var(--dark2); border-top: 1px solid rgba(201,147,58,0.15); padding: 56px 5% 28px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+.footer-brand .logo { font-size: 1.25rem; display: block; margin-bottom: 14px; }
+.footer-brand p { color: var(--muted); font-size: 0.82rem; line-height: 1.85; max-width: 270px; }
+.footer-col h5 { font-size: 0.68rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.footer-col a { color: var(--muted); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+.footer-col a:hover { color: var(--white); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-bottom p { color: var(--muted); font-size: 0.78rem; }
+.udyam-badge { background: rgba(201,147,58,0.1); border: 1px solid rgba(201,147,58,0.2); padding: 5px 13px; border-radius: 2px; font-size: 0.68rem; color: var(--gold); letter-spacing: 1px; }
+
+/* WHATSAPP FLOAT */
+.whatsapp-float { position: fixed; bottom: 28px; right: 28px; z-index: 500; background: #25D366; color: white; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.45); transition: transform 0.3s; }
+.whatsapp-float:hover { transform: scale(1.12); }
+
+/* TOAST */
+.toast { position: fixed; bottom: 100px; right: 28px; z-index: 600; background: var(--green); color: white; padding: 14px 24px; border-radius: 4px; font-size: 0.88rem; font-weight: 600; box-shadow: 0 4px 20px rgba(0,0,0,0.4); transform: translateY(20px); opacity: 0; transition: all 0.4s; pointer-events: none; }
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.reveal { opacity: 0; transform: translateY(36px); transition: all 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .state-cards-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: rgba(13,17,23,0.98); padding: 20px 5%; border-bottom: 1px solid rgba(201,147,58,0.2); gap: 18px; }
+  .hero-stats { position: static; margin-top: 44px; justify-content: center; flex-wrap: wrap; gap: 24px; }
+  .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .state-cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .service-tabs { gap: 8px; }
+  .stab { padding: 8px 14px; font-size: 0.72rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">Ravi <span>Tours & Travels</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services" onclick="closeNav()">Services</a></li>
+    <li><a href="#about" onclick="closeNav()">About</a></li>
+    <li><a href="#destinations" onclick="closeNav()">Destinations</a></li>
+    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:+919019631922" class="nav-cta">📞 Call Now</a>
+    <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <span class="hero-badge">✦ Bengaluru's Trusted Travel Partner ✦</span>
+    <h1>Every Journey<br>Deserves to be <em>Extraordinary</em></h1>
+    <p>Ravi Tours & Travels — crafting seamless travel experiences across South India. From coffee hills of Karnataka to the backwaters of Kerala, we take you there in comfort.</p>
+    <div class="driver-note">
+      <strong>🏆 15+ Years of Experience</strong> — Our drivers are seasoned professionals with over 15 years of expertise in driving and the tours & travels domain. Your safety and comfort are always in expert hands.
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Plan My Trip</a>
+      <a href="tel:+919019631922" class="btn-outline">📞 +91 9019631922</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Happy Travellers</span></div>
+    <div class="stat"><span class="stat-num">5</span><span class="stat-label">States Covered</span></div>
+    <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Yrs Experience</span></div>
+    <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Support</span></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-head reveal">
+    <span class="section-label">What We Offer</span>
+    <h2 class="section-title">Our Travel Services</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Click a category below to explore everything we offer — from state-wise tour packages to cabs, custom trips and more.</p>
+  </div>
+
+  <div class="service-tabs reveal">
+    <button class="stab active" onclick="switchService('tour-packages', 0)">🗺️ Tour Packages</button>
+    <button class="stab" onclick="switchService('cab-cars', 1)">🚗 Cabs & Cars</button>
+    <button class="stab" onclick="switchService('custom-trips', 2)">✨ Customized Trips</button>
+    <button class="stab" onclick="switchService('group-tours', 3)">👨‍👩‍👧‍👦 Group Tours</button>
+    <button class="stab" onclick="switchService('airport', 4)">✈️ Airport Transfer</button>
+  </div>
+
+  <!-- PANEL: Tour Packages -->
+  <div class="service-panel active" id="panel-tour-packages">
+    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:18px;">Select a state to explore our popular tour destinations:</p>
+    <div class="state-pills">
+      <button class="state-pill active" onclick="switchTourState('karnataka', this)">🌿 Karnataka</button>
+      <button class="state-pill" onclick="switchTourState('andhra', this)">🏛️ Andhra Pradesh</button>
+      <button class="state-pill" onclick="switchTourState('kerala', this)">🌴 Kerala</button>
+      <button class="state-pill" onclick="switchTourState('tamilnadu', this)">🕌 Tamil Nadu</button>
+      <button class="state-pill" onclick="switchTourState('telangana', this)">🌆 Telangana</button>
+    </div>
+
+    <div class="tour-state active" id="tour-karnataka">
+      <div class="place-card"><span class="place-emoji">🏰</span><h4>Mysuru</h4><p>Royal palaces, Dussehra festivities, Chamundi Hills & Brindavan Gardens.</p><span class="place-tag">Heritage</span></div>
+      <div class="place-card"><span class="place-emoji">☕</span><h4>Coorg (Kodagu)</h4><p>Coffee plantations, misty hills, Abbey Falls & Raja's Seat viewpoint.</p><span class="place-tag">Nature</span></div>
+      <div class="place-card"><span class="place-emoji">🦁</span><h4>Kabini & Nagarhole</h4><p>Tiger reserve, elephant safari, bird watching & jungle resort stays.</p><span class="place-tag">Wildlife</span></div>
+      <div class="place-card"><span class="place-emoji">🌄</span><h4>Chikmagalur</h4><p>Mullayanagiri peak, coffee trails, Bhadra Wildlife Sanctuary & waterfalls.</p><span class="place-tag">Hills</span></div>
+      <div class="place-card"><span class="place-emoji">🪨</span><h4>Hampi</h4><p>UNESCO World Heritage — Vijayanagara ruins, Vittala Temple & Tungabhadra River.</p><span class="place-tag">Heritage</span></div>
+      <div class="place-card"><span class="place-emoji">🏖️</span><h4>Gokarna</h4><p>Pristine beaches, Om Beach, Kudle Beach — a spiritual beach destination.</p><span class="place-tag">Beach</span></div>
+      <div class="place-card"><span class="place-emoji">💧</span><h4>Jog Falls</h4><p>One of India's highest waterfalls — spectacular during the monsoon season.</p><span class="place-tag">Waterfall</span></div>
+      <div class="place-card"><span class="place-emoji">🌊</span><h4>Udupi & Mangaluru</h4><p>Malpe Beach, coastal temples, famous Udupi cuisine & scenic shoreline.</p><span class="place-tag">Coastal</span></div>
+    </div>
+
+    <div class="tour-state" id="tour-andhra">
+      <div class="place-card"><span class="place-emoji">⛪</span><h4>Tirupati</h4><p>Sri Venkateswara Temple — one of the most visited pilgrimage sites in the world.</p><span class="place-tag">Pilgrimage</span></div>
+      <div class="place-card"><span class="place-emoji">🏛️</span><h4>Amaravati</h4><p>Buddhist stupa ruins, Dharanikota & the new Andhra Pradesh capital region.</p><span class="place-tag">Heritage</span></div>
+      <div class="place-card"><span class="place-emoji">🌊</span><h4>Vizag (Visakhapatnam)</h4><p>RK Beach, Kailasagiri, submarine museum & beautiful harbour city.</p><span class="place-tag">Coastal</span></div>
+      <div class="place-card"><span class="place-emoji">🗺️</span><h4>Araku Valley</h4><p>Scenic hill station with coffee estates, tribal culture & Borra Caves.</p><span class="place-tag">Hills</span></div>
+      <div class="place-card"><span class="place-emoji">🏯</span><h4>Belum Caves</h4><p>Second longest caves in India — mesmerizing stalactites and stalagmites.</p><span class="place-tag">Adventure</span></div>
+      <div class="place-card"><span class="place-emoji">🎨</span><h4>Lepakshi</h4><p>Veerabhadra Temple, giant Nandi sculpture & famous hanging pillar.</p><span class="place-tag">Heritage</span></div>
+    </div>
+
+    <div class="tour-state" id="tour-kerala">
+      <div class="place-card"><span class="place-emoji">🚢</span><h4>Alleppey (Alappuzha)</h4><p>Houseboat backwater cruises, Vembanad Lake & serene waterway life.</p><span class="place-tag">Backwaters</span></div>
+      <div class="place-card"><span class="place-emoji">🌿</span><h4>Munnar</h4><p>Tea gardens, Eravikulam National Park, Mattupetty Dam & misty mountains.</p><span class="place-tag">Hills</span></div>
+      <div class="place-card"><span class="place-emoji">🐘</span><h4>Thekkady & Periyar</h4><p>Tiger reserve, elephant sightings, spice garden tours & boating on Periyar Lake.</p><span class="place-tag">Wildlife</span></div>
+      <div class="place-card"><span class="place-emoji">🏖️</span><h4>Kovalam</h4><p>Famous crescent beach, Vizhinjam fishing harbour & Lighthouse Beach.</p><span class="place-tag">Beach</span></div>
+      <div class="place-card"><span class="place-emoji">🌴</span><h4>Wayanad</h4><p>Lush forests, Edakkal Caves, Chembra Peak trek & tribal heritage.</p><span class="place-tag">Nature</span></div>
+      <div class="place-card"><span class="place-emoji">🏙️</span><h4>Kochi (Cochin)</h4><p>Fort Kochi, Chinese fishing nets, Jew Town & Kerala Kathakali performances.</p><span class="place-tag">Cultural</span></div>
+      <div class="place-card"><span class="place-emoji">🙏</span><h4>Sabarimala</h4><p>Sacred Ayyappa pilgrimage destination — one of the world's largest pilgrimages.</p><span class="place-tag">Pilgrimage</span></div>
+      <div class="place-card"><span class="place-emoji">🌊</span><h4>Varkala</h4><p>Clifftop beach, natural spring waterfalls & Janardanaswami Temple.</p><span class="place-tag">Beach</span></div>
+    </div>
+
+    <div class="tour-state" id="tour-tamilnadu">
+      <div class="place-card"><span class="place-emoji">🕌</span><h4>Madurai</h4><p>Meenakshi Amman Temple, Thirumalai Nayak Palace & vibrant temple city culture.</p><span class="place-tag">Heritage</span></div>
+      <div class="place-card"><span class="place-emoji">🌄</span><h4>Ooty (Udhagamandalam)</h4><p>The Queen of Hills — Nilgiris, botanical gardens & famous toy train ride.</p><span class="place-tag">Hills</span></div>
+      <div class="place-card"><span class="place-emoji">🏛️</span><h4>Mahabalipuram</h4><p>Shore Temple, Five Rathas & UNESCO World Heritage rock-cut sculptures.</p><span class="place-tag">Heritage</span></div>
+      <div class="place-card"><span class="place-emoji">🌊</span><h4>Rameswaram</h4><p>Ramanathaswamy Temple, Pamban Bridge & sacred pilgrimage coastal town.</p><span class="place-tag">Pilgrimage</span></div>
+      <div class="place-card"><span class="place-emoji">⛰️</span><h4>Kodaikanal</h4><p>Princess of Hill Stations — Star Lake, Pillar Rocks, Coaker's Walk.</p><span class="place-tag">Hills</span></div>
+      <div class="place-card"><span class="place-emoji">🦒</span><h4>Mudumalai</h4><p>Wildlife sanctuary at Nilgiris foothills — elephants, tigers & leopards.</p><span class="place-tag">Wildlife</span></div>
+      <div class="place-card"><span class="place-emoji">🙏</span><h4>Kanchipuram</h4><p>City of Thousand Temples — silk sarees, Ekambareswarar & Kailasanathar temples.</p><span class="place-tag">Cultural</span></div>
+      <div class="place-card"><span class="place-emoji">🏖️</span><h4>Kanyakumari</h4><p>India's southernmost tip — Vivekananda Rock, Thiruvalluvar statue & sunrises.</p><span class="place-tag">Heritage</span></div>
+    </div>
+
+    <div class="tour-state" id="tour-telangana">
+      <div class="place-card"><span class="place-emoji">🏯</span><h4>Golconda Fort</h4><p>Historic fort with diamond mines history, sound & light show & Qutb Shahi tombs.</p><span class="place-tag">Heritage</span></div>
+      <div class="place-card"><span class="place-emoji">🕌</span><h4>Charminar</h4><p>Iconic 16th-century mosque & archway — symbol of Hyderabad's Nizami culture.</p><span class="place-tag">Heritage</span></div>
+      <div class="place-card"><span class="place-emoji">🌿</span><h4>Nagarjuna Sagar</h4><p>One of the world's largest dams, Buddhist sites & Nagarjunakonda Island museum.</p><span class="place-tag">Heritage</span></div>
+      <div class="place-card"><span class="place-emoji">🌊</span><h4>Pochampally</h4><p>Famous Ikat silk weaving village — the city of traditional Pochampally weaves.</p><span class="place-tag">Cultural</span></div>
+      <div class="place-card"><span class="place-emoji">🦁</span><h4>Nehru Zoological Park</h4><p>One of India's largest zoos — safari park and extensive wildlife collection.</p><span class="place-tag">Wildlife</span></div>
+      <div class="place-card"><span class="place-emoji">🏛️</span><h4>Warangal</h4><p>Kakatiya temples, 1000-Pillar Temple & Ramappa UNESCO World Heritage Site.</p><span class="place-tag">Heritage</span></div>
+    </div>
+  </div>
+
+  <!-- PANEL: Cabs & Cars -->
+  <div class="service-panel" id="panel-cab-cars">
+    <div class="services-grid">
+      <div class="service-card"><span class="service-icon">🚗</span><h3>Sedan / Compact Cars</h3><p>Swift Dzire, Honda Amaze — ideal for 4 passengers. Perfect for city rides, day trips & outstation travel from Bengaluru.</p><p class="price-note">Best rates guaranteed</p></div>
+      <div class="service-card"><span class="service-icon">🚙</span><h3>SUV & Innova</h3><p>Toyota Innova Crysta, Ertiga — for 6–7 passengers. Spacious and comfortable for family trips and long-distance South India tours.</p><p class="price-note">Most popular choice</p></div>
+      <div class="service-card"><span class="service-icon">🚌</span><h3>Tempo Traveller</h3><p>12–17 seater vehicles for medium groups. Ideal for office outings, pilgrimages and group tours across South India.</p><p class="price-note">Best for small groups</p></div>
+      <div class="service-card"><span class="service-icon">🏎️</span><h3>Luxury Cars</h3><p>Premium vehicles for corporate clients, wedding transportation, special occasions & VIP airport transfers.</p><p class="price-note">Premium experience</p></div>
+      <div class="service-card"><span class="service-icon">🛬</span><h3>Airport Cab — Bengaluru</h3><p>Reliable, punctual pickup & drop at Kempegowda International Airport. Flight tracking, available 24/7.</p><p class="price-note">24/7 available</p></div>
+      <div class="service-card"><span class="service-icon">📍</span><h3>Local City Rides</h3><p>Half-day and full-day city sightseeing in Bengaluru, Mysuru, Hyderabad, Chennai, Kochi and more.</p><p class="price-note">Half & full day options</p></div>
+    </div>
+  </div>
+
+  <!-- PANEL: Customized Trips -->
+  <div class="service-panel" id="panel-custom-trips">
+    <div class="services-grid">
+      <div class="service-card"><span class="service-icon">💑</span><h3>Honeymoon Packages</h3><p>Romantic getaways to Kerala backwaters, Coorg, Ooty, and beyond. Customized with romantic stays and sightseeing.</p></div>
+      <div class="service-card"><span class="service-icon">👨‍👩‍👧</span><h3>Family Holiday Trips</h3><p>Kid-friendly itineraries across Karnataka, Kerala, Tamil Nadu and more. Safe, comfortable, and fun for all ages.</p></div>
+      <div class="service-card"><span class="service-icon">🙏</span><h3>Pilgrimage Tours</h3><p>Tirupati, Sabarimala, Rameswaram, Udupi, Dharmasthala & all major temple circuits across South India.</p></div>
+      <div class="service-card"><span class="service-icon">🎒</span><h3>Adventure Tours</h3><p>Trekking in Chikmagalur & Coorg, jungle safaris in Kabini, camping in Wayanad — built for the adventurous.</p></div>
+      <div class="service-card"><span class="service-icon">💼</span><h3>Corporate Travel</h3><p>Managed corporate outstation trips, conference transfers, executive transportation & multi-city tour management.</p></div>
+      <div class="service-card"><span class="service-icon">📅</span><h3>Weekend Getaways</h3><p>Quick 2–3 day trips from Bengaluru — Coorg, Mysuru, Kabini, Ooty, Wayanad & more.</p></div>
+    </div>
+  </div>
+
+  <!-- PANEL: Group Tours -->
+  <div class="service-panel" id="panel-group-tours">
+    <div class="services-grid">
+      <div class="service-card"><span class="service-icon">🏢</span><h3>Corporate Team Outings</h3><p>Company picnics, team-building retreats & annual day trips. We manage logistics, accommodation & activities.</p></div>
+      <div class="service-card"><span class="service-icon">🎓</span><h3>School & College Trips</h3><p>Safe and supervised educational tours for students. Heritage, wildlife and adventure options across South India.</p></div>
+      <div class="service-card"><span class="service-icon">🙏</span><h3>Pilgrimage Group Tours</h3><p>Organized group pilgrimages with complete logistics, transport & accommodation for 10 to 100+ devotees.</p></div>
+      <div class="service-card"><span class="service-icon">👥</span><h3>Community & Friends Groups</h3><p>Special packages for RWA, societies & social clubs. Cost-effective tours with fun-filled itineraries.</p></div>
+    </div>
+    <div style="margin-top:22px;background:rgba(201,147,58,0.06);border:1px solid rgba(201,147,58,0.2);border-radius:4px;padding:22px;">
+      <p style="color:var(--gold);font-weight:600;margin-bottom:6px;">🎉 Group Discount Available</p>
+      <p style="color:var(--muted);font-size:0.88rem;">Special discounts for groups of 10 or more. Call us at <a href="tel:+919019631922" style="color:var(--gold-light);text-decoration:none;">+91 9019631922</a> for a custom group quote.</p>
+    </div>
+  </div>
+
+  <!-- PANEL: Airport Transfer -->
+  <div class="service-panel" id="panel-airport">
+    <div class="services-grid">
+      <div class="service-card"><span class="service-icon">🛬</span><h3>Airport Pickup</h3><p>We track your flight in real time. Our driver waits at arrivals, ready when you land — no stress, no waiting.</p><p class="price-note">Available 24/7</p></div>
+      <div class="service-card"><span class="service-icon">🛫</span><h3>Airport Drop</h3><p>On-time, comfortable drop to Kempegowda International Airport. Pre-book for complete peace of mind.</p><p class="price-note">On-time guaranteed</p></div>
+      <div class="service-card"><span class="service-icon">🔄</span><h3>Multi-City Transfers</h3><p>Transfers between airports, railway stations, bus stands — Bengaluru, Mysuru, Chennai, Hyderabad & more.</p><p class="price-note">All South India cities</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / WHY US -->
+<section id="about">
+  <div class="why-grid">
+    <div>
+      <span class="section-label reveal">Why Choose Us</span>
+      <h2 class="section-title reveal">Travel With Complete Confidence</h2>
+      <div class="divider reveal"></div>
+      <div class="why-features">
+        <div class="why-feature reveal">
+          <div class="why-icon">🏆</div>
+          <div><h4>15+ Years of Driving Excellence</h4><p>Every driver in our fleet brings over 15 years of expertise in driving and the tours & travels domain. Experienced, licensed, verified & professional — your journey is always in safe hands.</p></div>
+        </div>
+        <div class="why-feature reveal">
+          <div class="why-icon">🏅</div>
+          <div><h4>Government Registered MSME</h4><p>Officially registered under Udyam (MSME) by the Government of India — UDYAM-KR-03-0667378. Travel with a licensed, legitimate operator.</p></div>
+        </div>
+        <div class="why-feature reveal">
+          <div class="why-icon">💰</div>
+          <div><h4>Transparent & Honest Pricing</h4><p>No hidden costs. What we quote is exactly what you pay. Competitive rates across all services and destinations.</p></div>
+        </div>
+        <div class="why-feature reveal">
+          <div class="why-icon">📍</div>
+          <div><h4>Deep South India Expertise</h4><p>Based in Bengaluru — we know Karnataka and all of South India inside out. Get the best local routes, tips and hidden gems.</p></div>
+        </div>
+        <div class="why-feature reveal">
+          <div class="why-icon">🕐</div>
+          <div><h4>Always Punctual & Reliable</h4><p>We value your time above all. Our drivers are always on time — whether it's a 4 AM airport pickup or a multi-day trip.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <div class="cert-badge">
+        <h3>UDYAM CERTIFIED</h3>
+        <p class="cert-detail">Udyam Registration No.</p>
+        <p style="color:var(--white);font-weight:600;font-size:0.9rem;margin-top:8px;">UDYAM-KR-03-0667378</p>
+        <p class="cert-detail" style="margin-top:12px;">Govt. of India · MSME · Micro Enterprise</p>
+      </div>
+      <div class="driver-highlight">
+        <div class="big-num">15+</div>
+        <p>Years of professional driving<br>& tours and travels expertise</p>
+      </div>
+      <div style="margin-top:18px;padding:18px;border:1px solid rgba(201,147,58,0.2);border-radius:4px;">
+        <p style="font-size:0.7rem;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;">Proprietor</p>
+        <p style="font-weight:600;">Manjunath R</p>
+        <p style="color:var(--muted);font-size:0.82rem;">#241, N R Colony, 9th Cross<br>Bengaluru, Karnataka 560019</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div class="section-head reveal">
+    <span class="section-label">Explore By State</span>
+    <h2 class="section-title">Our South India Destinations</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Click on any state to discover the most popular tourist places we cover and instantly book your trip.</p>
+  </div>
+
+  <div class="state-cards-grid reveal">
+    <div class="state-card" onclick="showState('karnataka', this)"><span class="state-flag">🌿</span><h3>Karnataka</h3><p>8 destinations</p></div>
+    <div class="state-card" onclick="showState('andhra', this)"><span class="state-flag">🏛️</span><h3>Andhra Pradesh</h3><p>6 destinations</p></div>
+    <div class="state-card" onclick="showState('kerala', this)"><span class="state-flag">🌴</span><h3>Kerala</h3><p>8 destinations</p></div>
+    <div class="state-card" onclick="showState('tamilnadu', this)"><span class="state-flag">🕌</span><h3>Tamil Nadu</h3><p>8 destinations</p></div>
+    <div class="state-card" onclick="showState('telangana', this)"><span class="state-flag">🌆</span><h3>Telangana</h3><p>6 destinations</p></div>
+  </div>
+
+  <!-- Karnataka -->
+  <div class="dest-panel" id="dest-karnataka">
+    <div class="dest-panel-header"><span style="font-size:2rem;">🌿</span><div><h3>Karnataka</h3><span>8 Must-Visit Destinations</span></div></div>
+    <div class="dest-places-grid">
+      <div class="dest-place"><span class="d-emoji">🏰</span><h4>Mysuru</h4><p>Palaces, Dussehra & Brindavan Gardens</p><br><span class="book-dest-btn" onclick="bookDest('Mysuru, Karnataka')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">☕</span><h4>Coorg</h4><p>Coffee hills, Abbey Falls & trekking</p><br><span class="book-dest-btn" onclick="bookDest('Coorg, Karnataka')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🦁</span><h4>Kabini</h4><p>Wildlife safari & jungle resort</p><br><span class="book-dest-btn" onclick="bookDest('Kabini, Karnataka')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🌄</span><h4>Chikmagalur</h4><p>Mullayanagiri peak & coffee trails</p><br><span class="book-dest-btn" onclick="bookDest('Chikmagalur, Karnataka')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🪨</span><h4>Hampi</h4><p>UNESCO World Heritage ruins</p><br><span class="book-dest-btn" onclick="bookDest('Hampi, Karnataka')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🏖️</span><h4>Gokarna</h4><p>Om Beach & spiritual coastal town</p><br><span class="book-dest-btn" onclick="bookDest('Gokarna, Karnataka')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">💧</span><h4>Jog Falls</h4><p>India's majestic tiered waterfall</p><br><span class="book-dest-btn" onclick="bookDest('Jog Falls, Karnataka')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🌊</span><h4>Udupi & Mangaluru</h4><p>Coastal temples & Malpe Beach</p><br><span class="book-dest-btn" onclick="bookDest('Udupi, Karnataka')">Book Trip</span></div>
+    </div>
+  </div>
+
+  <!-- Andhra Pradesh -->
+  <div class="dest-panel" id="dest-andhra">
+    <div class="dest-panel-header"><span style="font-size:2rem;">🏛️</span><div><h3>Andhra Pradesh</h3><span>6 Must-Visit Destinations</span></div></div>
+    <div class="dest-places-grid">
+      <div class="dest-place"><span class="d-emoji">⛪</span><h4>Tirupati</h4><p>Venkateswara Temple pilgrimage</p><br><span class="book-dest-btn" onclick="bookDest('Tirupati, Andhra Pradesh')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🌊</span><h4>Vizag</h4><p>RK Beach & harbour city</p><br><span class="book-dest-btn" onclick="bookDest('Visakhapatnam, Andhra Pradesh')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🗺️</span><h4>Araku Valley</h4><p>Coffee estates & tribal culture</p><br><span class="book-dest-btn" onclick="bookDest('Araku Valley, Andhra Pradesh')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🏛️</span><h4>Amaravati</h4><p>Buddhist stupa & heritage</p><br><span class="book-dest-btn" onclick="bookDest('Amaravati, Andhra Pradesh')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🏯</span><h4>Belum Caves</h4><p>India's second longest caves</p><br><span class="book-dest-btn" onclick="bookDest('Belum Caves, Andhra Pradesh')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🎨</span><h4>Lepakshi</h4><p>Hanging pillar & Veerabhadra Temple</p><br><span class="book-dest-btn" onclick="bookDest('Lepakshi, Andhra Pradesh')">Book Trip</span></div>
+    </div>
+  </div>
+
+  <!-- Kerala -->
+  <div class="dest-panel" id="dest-kerala">
+    <div class="dest-panel-header"><span style="font-size:2rem;">🌴</span><div><h3>Kerala</h3><span>8 Must-Visit Destinations</span></div></div>
+    <div class="dest-places-grid">
+      <div class="dest-place"><span class="d-emoji">🚢</span><h4>Alleppey</h4><p>Houseboat backwater cruises</p><br><span class="book-dest-btn" onclick="bookDest('Alleppey, Kerala')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🌿</span><h4>Munnar</h4><p>Tea gardens & Eravikulam NP</p><br><span class="book-dest-btn" onclick="bookDest('Munnar, Kerala')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🐘</span><h4>Thekkady</h4><p>Periyar Tiger Reserve & spices</p><br><span class="book-dest-btn" onclick="bookDest('Thekkady, Kerala')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🏖️</span><h4>Kovalam</h4><p>Lighthouse Beach & harbour</p><br><span class="book-dest-btn" onclick="bookDest('Kovalam, Kerala')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🌴</span><h4>Wayanad</h4><p>Edakkal Caves & tribal heritage</p><br><span class="book-dest-btn" onclick="bookDest('Wayanad, Kerala')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🏙️</span><h4>Kochi</h4><p>Fort Kochi & Chinese fishing nets</p><br><span class="book-dest-btn" onclick="bookDest('Kochi, Kerala')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🙏</span><h4>Sabarimala</h4><p>Sacred Ayyappa pilgrimage</p><br><span class="book-dest-btn" onclick="bookDest('Sabarimala, Kerala')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🌊</span><h4>Varkala</h4><p>Clifftop beach & natural springs</p><br><span class="book-dest-btn" onclick="bookDest('Varkala, Kerala')">Book Trip</span></div>
+    </div>
+  </div>
+
+  <!-- Tamil Nadu -->
+  <div class="dest-panel" id="dest-tamilnadu">
+    <div class="dest-panel-header"><span style="font-size:2rem;">🕌</span><div><h3>Tamil Nadu</h3><span>8 Must-Visit Destinations</span></div></div>
+    <div class="dest-places-grid">
+      <div class="dest-place"><span class="d-emoji">🕌</span><h4>Madurai</h4><p>Meenakshi Amman Temple city</p><br><span class="book-dest-btn" onclick="bookDest('Madurai, Tamil Nadu')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🌄</span><h4>Ooty</h4><p>Nilgiris & famous toy train ride</p><br><span class="book-dest-btn" onclick="bookDest('Ooty, Tamil Nadu')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🏛️</span><h4>Mahabalipuram</h4><p>UNESCO Shore Temple & caves</p><br><span class="book-dest-btn" onclick="bookDest('Mahabalipuram, Tamil Nadu')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🌊</span><h4>Rameswaram</h4><p>Sacred pilgrimage & Pamban Bridge</p><br><span class="book-dest-btn" onclick="bookDest('Rameswaram, Tamil Nadu')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">⛰️</span><h4>Kodaikanal</h4><p>Princess of Hill Stations</p><br><span class="book-dest-btn" onclick="bookDest('Kodaikanal, Tamil Nadu')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🦒</span><h4>Mudumalai</h4><p>Wildlife sanctuary & jungle safari</p><br><span class="book-dest-btn" onclick="bookDest('Mudumalai, Tamil Nadu')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🙏</span><h4>Kanchipuram</h4><p>City of Thousand Temples</p><br><span class="book-dest-btn" onclick="bookDest('Kanchipuram, Tamil Nadu')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🏖️</span><h4>Kanyakumari</h4><p>India's southernmost tip & sunrises</p><br><span class="book-dest-btn" onclick="bookDest('Kanyakumari, Tamil Nadu')">Book Trip</span></div>
+    </div>
+  </div>
+
+  <!-- Telangana -->
+  <div class="dest-panel" id="dest-telangana">
+    <div class="dest-panel-header"><span style="font-size:2rem;">🌆</span><div><h3>Telangana</h3><span>6 Must-Visit Destinations</span></div></div>
+    <div class="dest-places-grid">
+      <div class="dest-place"><span class="d-emoji">🏯</span><h4>Golconda Fort</h4><p>Historic fort & diamond mines legacy</p><br><span class="book-dest-btn" onclick="bookDest('Golconda Fort, Hyderabad')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🕌</span><h4>Charminar</h4><p>Iconic symbol of Hyderabad</p><br><span class="book-dest-btn" onclick="bookDest('Charminar, Hyderabad')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🌿</span><h4>Nagarjuna Sagar</h4><p>Massive dam & Buddhist sites</p><br><span class="book-dest-btn" onclick="bookDest('Nagarjuna Sagar, Telangana')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🏛️</span><h4>Warangal</h4><p>Kakatiya temples & 1000-Pillar Temple</p><br><span class="book-dest-btn" onclick="bookDest('Warangal, Telangana')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🦁</span><h4>Nehru Zoological Park</h4><p>One of India's largest zoos</p><br><span class="book-dest-btn" onclick="bookDest('Hyderabad Zoo, Telangana')">Book Trip</span></div>
+      <div class="dest-place"><span class="d-emoji">🌊</span><h4>Pochampally</h4><p>Famous Ikat silk weaving village</p><br><span class="book-dest-btn" onclick="bookDest('Pochampally, Telangana')">Book Trip</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <span class="section-label reveal">Get In Touch</span>
+      <h2 class="section-title reveal">Book Your Trip Today</h2>
+      <div class="divider reveal"></div>
+      <p class="section-sub reveal" style="margin-bottom:32px;">Reach us directly or fill the enquiry form — we'll call you back within 1 hour.</p>
+      <div class="contact-info">
+        <div class="contact-item reveal">
+          <div class="contact-ico">📞</div>
+          <div><h4>Phone / WhatsApp</h4><a href="tel:+919019631922">+91 9019631922</a></div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-ico">📧</div>
+          <div><h4>Email</h4><a href="mailto:manjuappu1375@gmail.com">manjuappu1375@gmail.com</a></div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-ico">📍</div>
+          <div><h4>Office Address</h4><p>#241, N R Colony, 9th Cross<br>Bengaluru, Karnataka 560019</p></div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-ico">⏰</div>
+          <div><h4>Working Hours</h4><p>Mon – Sun: 8:00 AM – 9:00 PM<br><span style="color:var(--gold);font-size:0.82rem;">Airport transfers available 24/7</span></p></div>
+        </div>
+      </div>
+      <div class="contact-cta-box reveal" style="margin-top:24px;">
+        <p>Our experienced drivers (15+ years) are ready. Chat on WhatsApp for fastest response!</p>
+        <a href="https://wa.me/919019631922?text=Hi%20Ravi%20Tours%20and%20Travels%2C%20I%20am%20interested%20in%20booking%20a%20trip.%20Please%20contact%20me." class="wa-btn" target="_blank">💬 WhatsApp Us Now</a>
+      </div>
+    </div>
+
+    <!-- ENQUIRY FORM — Sends to your Gmail via FormSubmit -->
+    <form
+      class="contact-form reveal"
+      action="https://formsubmit.co/manjuappu1375@gmail.com"
+      method="POST"
+      onsubmit="handleFormSubmit(event)"
+      id="enquiryForm"
+    >
+      <!-- FormSubmit config -->
+      <input type="hidden" name="_subject" value="🗺️ New Travel Enquiry — Ravi Tours and Travels">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none">
+      <!-- Redirect back after submit -->
+      <input type="hidden" name="_next" id="returnUrl" value="">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" name="Full Name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" name="Phone Number" placeholder="+91 XXXXX XXXXX" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="Email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Service Required *</label>
+        <select name="Service Required" required>
+          <option value="">Select a service</option>
+          <option>Tour Package</option>
+          <option>Cab / Car Rental</option>
+          <option>Airport Transfer</option>
+          <option>Customized Trip</option>
+          <option>Group Tour</option>
+          <option>Pilgrimage Tour</option>
+          <option>Corporate Travel</option>
+          <option>Weekend Getaway</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Travel Date</label>
+          <input type="date" name="Travel Date">
+        </div>
+        <div class="form-group">
+          <label>No. of Travellers</label>
+          <input type="number" name="Number of Travellers" placeholder="e.g. 4" min="1">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Destination / Message *</label>
+        <textarea id="msgField" name="Message" placeholder="Tell us your destination, travel plans, or any special requirements..." required></textarea>
+      </div>
+      <p class="form-note">📬 Your enquiry will be sent directly to our email. We'll respond within 1 hour.</p>
+      <button type="submit" class="form-submit" id="submitBtn">Send Enquiry →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Ravi <span>Tours & Travels</span></span>
+      <p>Your trusted South India travel partner in Bengaluru. Government registered MSME. Expert drivers with 15+ years of experience.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services" onclick="switchService('tour-packages',0)">Tour Packages</a></li>
+        <li><a href="#services" onclick="switchService('cab-cars',1)">Cab & Car Rental</a></li>
+        <li><a href="#services" onclick="switchService('custom-trips',2)">Customized Trips</a></li>
+        <li><a href="#services" onclick="switchService('group-tours',3)">Group Tours</a></li>
+        <li><a href="#services" onclick="switchService('airport',4)">Airport Transfer</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Destinations</h5>
+      <ul>
+        <li><a href="#destinations" onclick="setTimeout(()=>triggerState('karnataka'),400)">Karnataka</a></li>
+        <li><a href="#destinations" onclick="setTimeout(()=>triggerState('andhra'),400)">Andhra Pradesh</a></li>
+        <li><a href="#destinations" onclick="setTimeout(()=>triggerState('kerala'),400)">Kerala</a></li>
+        <li><a href="#destinations" onclick="setTimeout(()=>triggerState('tamilnadu'),400)">Tamil Nadu</a></li>
+        <li><a href="#destinations" onclick="setTimeout(()=>triggerState('telangana'),400)">Telangana</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+919019631922">+91 9019631922</a></li>
+        <li><a href="mailto:manjuappu1375@gmail.com">manjuappu1375@gmail.com</a></li>
+        <li><a href="https://wa.me/919019631922" target="_blank">WhatsApp Us</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Get a Quote</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Ravi Tours and Travels. All rights reserved. | Bengaluru, Karnataka</p>
+    <span class="udyam-badge">UDYAM-KR-03-0667378</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/919019631922?text=Hi%20Ravi%20Tours%2C%20I%20want%20to%20book%20a%20trip!" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">💬</a>
+<div class="toast" id="toast">✅ Enquiry sent! We'll call you back within 1 hour.</div>
+
+<script>
+// Set return URL for FormSubmit
+document.getElementById('returnUrl').value = window.location.href;
+
+// Close nav
+function closeNav() { document.getElementById('navLinks').classList.remove('open'); }
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(0,0,0,0.6)' : 'none';
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 70);
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Service tabs
+const tabPanels = ['tour-packages','cab-cars','custom-trips','group-tours','airport'];
+function switchService(panel, idx) {
+  document.querySelectorAll('.stab').forEach((t,i) => t.classList.toggle('active', i === idx));
+  document.querySelectorAll('.service-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + panel).classList.add('active');
+  document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Tour state pills
+function switchTourState(state, el) {
+  document.querySelectorAll('.state-pill').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tour-state').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tour-' + state).classList.add('active');
+}
+
+// Destination state cards
+function showState(state, el) {
+  const panel = document.getElementById('dest-' + state);
+  const isOpen = panel.classList.contains('active');
+  document.querySelectorAll('.state-card').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.dest-panel').forEach(p => p.classList.remove('active'));
+  if (!isOpen) {
+    el.classList.add('active');
+    panel.classList.add('active');
+    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+  }
+}
+function triggerState(state) {
+  const cards = document.querySelectorAll('.state-card');
+  const map = { karnataka:0, andhra:1, kerala:2, tamilnadu:3, telangana:4 };
+  if (cards[map[state]]) showState(state, cards[map[state]]);
+}
+
+// Book destination button
+function bookDest(dest) {
+  document.getElementById('msgField').value = 'I am interested in a trip to ' + dest + '. Please contact me with packages and pricing details.';
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Form submit handler
+function handleFormSubmit(e) {
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = '⏳ Sending...';
+  btn.disabled = true;
+  // Show toast after 1.5s (form submits in background)
+  setTimeout(() => {
+    showToast();
+    btn.textContent = '✅ Sent!';
+  }, 1500);
+}
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 6000);
+}
+
+// Check if redirected back after FormSubmit
+if (window.location.hash === '#submitted') showToast();
+</script>
+</body>
+</html>
